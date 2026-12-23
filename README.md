@@ -113,6 +113,7 @@ without a model.
 - [`DESIGN.md`](DESIGN.md) — visual/accessibility standards and design tokens.
 - [`ROADMAP.md`](ROADMAP.md) — pending work and release/versioning rules.
 - [`CHANGELOG.md`](CHANGELOG.md) — release history.
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — third-party notices and licenses.
 
 ## Features
 

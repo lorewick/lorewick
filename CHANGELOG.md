@@ -4,12 +4,12 @@
 
 ### Changed
 
-- **Refined icon set** — replaced the initial placeholder outlines with a
-  hand-drawn Lorewick icon family (24px grid, soft tonal fills, solid accents,
-  absolute stroke width). Icons are defined once in `web/js/icons.js`, compiled
-  into one hidden SVG sprite and referenced with `<use>`, so they inherit theme
-  and palette colors, look identical on Windows/Linux/macOS, and support hover
-  motion without extra assets.
+- **Refined icon set** — the UI now uses a polished Duotone icon family
+  (Phosphor Icons, MIT; see `THIRD_PARTY_NOTICES.md`) with soft tonal fills
+  and rounded geometry in the Lorewick palette. Icons are defined once in
+  `web/js/icons.js`, compiled into one hidden SVG sprite and referenced with
+  `<use>`, so they inherit theme and palette colors, look identical on
+  Windows/Linux/macOS, and support hover motion without extra assets.
 
 ## [0.5.0-beta.2] — 2026-12-23
 

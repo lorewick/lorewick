@@ -35,6 +35,7 @@ INCLUDE_DOCS = (
     "ROADMAP.md",
     "LICENSE",
     "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
     ".gitignore",
 )
 # never shipped, no matter what (step 2)

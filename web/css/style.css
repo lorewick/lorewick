@@ -645,15 +645,12 @@ body.side-collapsed .sidebar {
   pointer-events: none;
 }
 .icon {
-  width: 1.2em;
-  height: 1.2em;
+  width: 1.25em;
+  height: 1.25em;
   display: inline-block;
-  vertical-align: -0.22em;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1.65px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  vertical-align: -0.24em;
+  fill: currentcolor;
+  stroke: none;
   flex: none;
   transition:
     transform 0.16s ease,
@@ -668,13 +665,9 @@ body.side-collapsed .sidebar {
   display: block;
 }
 .nav-ico .icon {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
   vertical-align: 0;
-  stroke-width: 1.75px;
-}
-.nav-btn.active .nav-ico .icon {
-  stroke-width: 2px;
 }
 @media (hover: hover) and (pointer: fine) {
   .nav-btn:hover .icon,
@@ -689,15 +682,14 @@ body.side-collapsed .sidebar {
   }
 }
 .ico .icon {
-  width: 1.1em;
-  height: 1.1em;
-  vertical-align: -0.15em;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
 }
 .empty-ico .icon {
   width: 1em;
   height: 1em;
   vertical-align: 0;
-  stroke-width: 2px;
 }
 .profile-trigger-ico .icon {
   width: 18px;
@@ -713,7 +705,6 @@ body.side-collapsed .sidebar {
   width: 22px;
   height: 22px;
   vertical-align: 0;
-  stroke-width: 1.6;
 }
 .card-act .icon {
   width: 14px;
@@ -1497,10 +1488,9 @@ button.primary:disabled {
   cursor: help;
 }
 .msg-tools button .icon {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   vertical-align: 0;
-  stroke-width: 1.6px;
 }
 .msg-tools button {
   background: linear-gradient(180deg, var(--btn-hi), var(--btn-lo));

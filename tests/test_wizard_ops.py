@@ -371,7 +371,9 @@ class WizardCardCommandTests(WizardOpsBase):
             storage.character_store.set({"id": ""})
             storage.story_characters_store.set([])
             wizard.reset()
-            lorebook.add_entry("Анна", ["анна"], "Хранительница ключей. Носит синий плащ.")
+            lorebook.add_entry(
+                "Анна", ["анна"], "Хранительница ключей. Носит синий плащ."
+            )
             res = api.handle("POST", "/api/wizard/chat", {"message": phrase})
             self.assertEqual(res.get("created_cards"), ["Анна"], phrase)
             self.assertEqual(lorebook.list_entries(), [], phrase)
@@ -398,7 +400,9 @@ class WizardCardCommandTests(WizardOpsBase):
             storage.character_store.set({"id": ""})
             storage.story_characters_store.set([])
             wizard.reset()
-            lorebook.add_entry("Anna", ["anna"], "Keeper of the keys. Wears a blue cloak.")
+            lorebook.add_entry(
+                "Anna", ["anna"], "Keeper of the keys. Wears a blue cloak."
+            )
             res = api.handle("POST", "/api/wizard/chat", {"message": phrase})
             self.assertEqual(res.get("created_cards"), ["Anna"], phrase)
             self.assertEqual(lorebook.list_entries(), [], phrase)

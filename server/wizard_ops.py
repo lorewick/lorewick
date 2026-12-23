@@ -359,7 +359,6 @@ _STOP.update(
         "неписи",
         "неписей",
         "неписем",
-        "неписем",
         "полноценный",
         "полноценного",
         "полноценному",
@@ -421,9 +420,7 @@ def _wants_character_card(low):
         return True
     if _CARD_FULL_RE.search(low):
         return True
-    if _CARD_CHARACTER_RE.search(low) and _has(low, _CARD_STRONG_CREATE):
-        return True
-    return False
+    return bool(_CARD_CHARACTER_RE.search(low) and _has(low, _CARD_STRONG_CREATE))
 
 
 def _norm(text):

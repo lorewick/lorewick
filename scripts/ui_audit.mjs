@@ -14,6 +14,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const VIEWS = ["chat", "lorebook", "wizard", "settings"];
+// Mirrors --hover-hide-delay in style.css and CHAT_HEAD_HIDE_DELAY in chat.js.
+const HOVER_HIDE_MS = 600;
 
 function findChrome() {
   const candidates = [
@@ -323,17 +325,17 @@ async function main() {
     await page.waitForTimeout(100);
     const headStillOpen = await page.evaluate(() =>
       !document.querySelector("#view-chat .view-head").classList.contains("head-collapsed"));
-    await page.waitForTimeout(260);
+    await page.waitForTimeout(HOVER_HIDE_MS + 100);
     const headFolded = await page.evaluate(() =>
       document.querySelector("#view-chat .view-head").classList.contains("head-collapsed"));
     if (headHover.collapsed || headHover.expanded !== "true" || !headHover.exportVisible
         || headHover.width < 300 || !headStillOpen || !headFolded) {
       failed += 1;
-      console.log("[FAIL] chat header hover opens; closes 200ms after leave", {
+      console.log("[FAIL] chat header hover opens; closes 600ms after leave", {
         headHover, headStillOpen, headFolded,
       });
     } else {
-      console.log("ok   chat header opens on hover and folds 200ms after the mouse leaves");
+      console.log("ok   chat header opens on hover and folds 600ms after the mouse leaves");
     }
     if (!chatChrome.bottomSvg || chatChrome.bottomPaths < 2
         || parseFloat(chatChrome.bottomStroke) < 2.2 || chatChrome.bottomText) {
@@ -3053,7 +3055,7 @@ async function main() {
     await tpage.waitForTimeout(100);
     const touchHeadOutsideStillOpen = await tpage.evaluate(() =>
       !document.querySelector("#view-chat .view-head").classList.contains("head-collapsed"));
-    await tpage.waitForTimeout(220);
+    await tpage.waitForTimeout(HOVER_HIDE_MS + 80);
     const touchHeadOutsideClose = await tpage.evaluate(() =>
       document.querySelector("#view-chat .view-head").classList.contains("head-collapsed"));
     if (!touchHead0.collapsed || touchHead0.expanded !== "false" || !touchHead0.visible
@@ -3066,7 +3068,7 @@ async function main() {
         touchHeadOutsideClose,
       });
     } else {
-      console.log("ok   touch chat header folds to toggle, keeps cast visible; outside tap waits 200ms");
+      console.log("ok   touch chat header folds to toggle, keeps cast visible; outside tap waits 600ms");
     }
     await tpage.tap("#btn-chat-head");
     await tpage.waitForTimeout(80);
@@ -3081,16 +3083,16 @@ async function main() {
     await tpage.waitForTimeout(100);
     const touchHeadScrollStillOpen = await tpage.evaluate(() =>
       !document.querySelector("#view-chat .view-head").classList.contains("head-collapsed"));
-    await tpage.waitForTimeout(220);
+    await tpage.waitForTimeout(HOVER_HIDE_MS + 80);
     const touchHeadAfterScroll = await tpage.evaluate(() =>
       document.querySelector("#view-chat .view-head").classList.contains("head-collapsed"));
     if (!touchHeadBeforeScroll.open || !touchHeadScrollStillOpen || !touchHeadAfterScroll) {
       failed += 1;
-      console.log("[FAIL] touch chat header hides on chat scroll after 200ms", {
+      console.log("[FAIL] touch chat header hides on chat scroll after 600ms", {
         touchHeadBeforeScroll, touchHeadScrollStillOpen, touchHeadAfterScroll,
       });
     } else {
-      console.log("ok   touch chat header hides after 200ms when the chat scrolls");
+      console.log("ok   touch chat header hides after 600ms when the chat scrolls");
     }
     // Scroll-to-bottom button must stay above the composer (even when the
     // textarea grows) and act as the auto-scroll control.

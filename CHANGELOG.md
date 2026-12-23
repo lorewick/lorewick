@@ -20,7 +20,7 @@
 ### Fixed
 
 - **Hover-revealed action fields linger briefly** — the chat actions bar,
-  message/card/wizard toolbars and card option actions now keep a 200 ms grace
+  message/card/wizard toolbars and card option actions now keep a 500 ms grace
   period after the pointer leaves before closing (the left sidebar toggle still
   responds immediately), so merely passing the pointer over controls no longer
   makes their fields disappear instantly.

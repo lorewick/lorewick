@@ -409,7 +409,7 @@ class FrontendFixTests(unittest.TestCase):
             "function messageAvatarEntries(",
             "function roleplaySideEl(",
             "function markDialogueLines(",
-            "const CHAT_HEAD_HIDE_DELAY = 200;",
+            "const CHAT_HEAD_HIDE_DELAY = 500;",
             "function initChatHead(",
             "function scheduleChatHeadCollapse(",
             "function collapseChatHead(",
@@ -1070,7 +1070,7 @@ class FrontendFixTests(unittest.TestCase):
     def test_hover_hidden_action_fields_wait_before_hiding(self):
         css = (WEB / "css" / "style.css").read_text(encoding="utf-8")
         chat = (WEB / "js" / "views" / "chat.js").read_text(encoding="utf-8")
-        self.assertRegex(css, r"--hover-hide-delay:\s*200ms;")
+        self.assertRegex(css, r"--hover-hide-delay:\s*500ms;")
         self.assertRegex(
             css,
             r"\.msg-tools\s*\{[^}]*transition:[^;]*var\(--hover-hide-delay\)",
@@ -1088,7 +1088,7 @@ class FrontendFixTests(unittest.TestCase):
             r"\.card-opt-wrap:hover \.card-opt-actions,\s*"
             r"\.card-opt-wrap:focus-within \.card-opt-actions\s*\{[^}]*transition-delay:\s*0s;",
         )
-        self.assertIn("const CHAT_HEAD_HIDE_DELAY = 200;", chat)
+        self.assertIn("const CHAT_HEAD_HIDE_DELAY = 500;", chat)
         self.assertIn('chatHeadActions.matches(":hover")', chat)
 
     def test_update_lorebook_button_locks_while_waiting(self):

@@ -2,7 +2,7 @@
    intercepted or cached. */
 
 const SHELL_VERSION = "0.5.0";
-const CACHE = "lorewick-shell-" + SHELL_VERSION + "-r4";
+const CACHE = "lorewick-shell-" + SHELL_VERSION + "-r5";
 const SHELL = [
   "/",
   "/index.html",

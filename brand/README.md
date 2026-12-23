@@ -1,6 +1,9 @@
 # Lorewick — brand assets
 
 Logo: a wick flame above a bookmark ribbon (bookmark = lore).
+
+In the wordmark the dot of the "i" is replaced by the flame mark, both in the app
+(bundled "Lorewick Wordmark" font) and in the outlined logo/SVG assets.
 The palette matches the app's dark theme: `#141319` / `#101014`,
 gold `#d9a441` / `#e4b052`, parchment `#f4eddc`.
 

@@ -1,11 +1,12 @@
-/* Lorewick — app wordmark serif (Noto Serif Bold, SIL OFL 1.1).
-   Noto Serif is the text-optimized sibling of the site's Noto Serif Display:
-   its lower stroke contrast stays crisp and solid at sidebar sizes on 1x
-   displays instead of dissolving into hairline serifs. Served locally so it
-   renders identically offline on every OS. */
+/* Lorewick — brand wordmark face. A locally bundled, renamed OFL derivative
+   of Noto Serif Bold (text-optimized: lower stroke contrast stays crisp at
+   sidebar sizes on 1x displays) with the dot of the "i" replaced by the
+   Lorewick flame mark. The glyph swap keeps the text itself plain
+   "Lorewick" for screen readers, search and copy-paste. Used only for the
+   wordmark, never for body or headings. */
 @font-face {
-  font-family: "Lorewick Text Serif";
-  src: url("/fonts/NotoSerif-Bold.woff2") format("woff2");
+  font-family: "Lorewick Wordmark";
+  src: url("/fonts/LorewickWordmark-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -631,7 +632,7 @@ body.side-collapsed .sidebar {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-family: "Lorewick Text Serif", "Noto Serif", Georgia, "Times New Roman", serif;
+  font-family: "Lorewick Wordmark", "Noto Serif", Georgia, "Times New Roman", serif;
   font-weight: 700;
   letter-spacing: 0.01em;
   font-size: calc(21px * var(--font-scale, 1));

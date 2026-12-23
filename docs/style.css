@@ -14,6 +14,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Lorewick Wordmark";
+  src: url("assets/fonts/LorewickWordmark-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #101014;
@@ -84,10 +92,10 @@ code {
   align-items: center;
   gap: 10px;
   color: var(--cream);
-  font-family: "Lorewick Serif", "Noto Serif Display", Georgia, "Times New Roman", serif;
+  font-family: "Lorewick Wordmark", "Noto Serif", Georgia, "Times New Roman", serif;
   font-weight: 700;
-  font-size: 20px;
-  letter-spacing: 0.015em;
+  font-size: 21px;
+  letter-spacing: 0.01em;
 }
 
 .brand:hover {

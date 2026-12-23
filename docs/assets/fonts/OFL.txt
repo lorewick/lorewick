@@ -1,6 +1,13 @@
-Noto Serif (app wordmark) and Noto Serif Display (site headings)
-Copyright 2010-2020 Google LLC. Noto is a trademark of Google Inc.
+Lorewick Wordmark (modified Noto Serif Bold) and Noto Serif Display
+
+Noto Serif Bold — Copyright 2022 The Noto Project Authors
+(https://github.com/notofonts/latin-greek-cyrillic)
+Noto Serif Display — Copyright 2016 Google Inc. All Rights Reserved.
 Source: https://fonts.google.com/noto
+
+Lorewick Wordmark is a renamed, modified subset of Noto Serif Bold distributed
+under the same license: the dot of the "i" glyph is replaced by the Lorewick
+flame mark. It is used for the Lorewick wordmark only.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -32,8 +32,11 @@ SOFTWARE.
 
 ## Noto Serif / Noto Serif Display
 
-The app wordmark uses **Noto Serif Bold** (`web/fonts/NotoSerif-Bold.woff2`),
-and the landing-page headings use **Noto Serif Display**
-(`docs/assets/fonts/`), both Copyright 2010-2020 Google LLC and licensed under
-the SIL Open Font License, Version 1.1. The full license text is in
+The app and site wordmarks use **Lorewick Wordmark**
+(`web/fonts/LorewickWordmark-Bold.woff2`, mirrored in `docs/assets/fonts/`), a
+renamed derivative of **Noto Serif Bold** (Copyright 2022 The Noto Project
+Authors) in which the dot of the "i" glyph is replaced by the Lorewick flame
+mark. The landing-page headings use **Noto Serif Display** (Copyright 2016
+Google Inc. All Rights Reserved; `docs/assets/fonts/`). Both are licensed under
+the SIL Open Font License, Version 1.1; the full license text is in
 `web/fonts/OFL.txt`.

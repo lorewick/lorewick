@@ -4,10 +4,12 @@
 
 ### Changed
 
-- **Brand serif font** — the app wordmark uses the text-optimized Noto Serif
-  Bold (21px) while the landing page keeps Noto Serif Display for large
-  headings, both SIL OFL and bundled locally as WOFF2 files so they render
-  identically offline on Windows, Linux and macOS without external requests.
+- **Brand serif font** — the app wordmark uses a text-optimized Noto Serif
+  Bold face (21px) with the dot of the "i" replaced by the Lorewick flame mark
+  (still plain "Lorewick" text for screen readers, search and copy-paste),
+  while the landing page keeps Noto Serif Display for large headings; both SIL
+  OFL and bundled locally as WOFF2 files so they render identically offline on
+  Windows, Linux and macOS without external requests.
 - **Refined icon set** — the UI now uses a polished Duotone icon family
   (Phosphor Icons, MIT; see `THIRD_PARTY_NOTICES.md`) with soft tonal fills
   and rounded geometry in the Lorewick palette. Icons are defined once in

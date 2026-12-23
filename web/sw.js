@@ -2,12 +2,12 @@
    intercepted or cached. */
 
 const SHELL_VERSION = "0.5.0";
-const CACHE = "lorewick-shell-" + SHELL_VERSION + "-r2";
+const CACHE = "lorewick-shell-" + SHELL_VERSION + "-r3";
 const SHELL = [
   "/",
   "/index.html",
   "/css/style.css",
-  "/fonts/NotoSerif-Bold.woff2",
+  "/fonts/LorewickWordmark-Bold.woff2",
   "/favicon.svg",
   "/manifest.webmanifest",
   "/icons/icon-192.png",

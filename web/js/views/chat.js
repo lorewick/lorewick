@@ -161,7 +161,13 @@ function scheduleChatHeadCollapse(force = false) {
   chatHeadHideTimer = setTimeout(() => {
     chatHeadHideTimer = 0;
     if (!chatHeadEl) return;
-    if (!force && chatHeadActions && chatHeadActions.contains(document.activeElement)) return;
+    if (
+      !force &&
+      chatHeadActions &&
+      (chatHeadActions.contains(document.activeElement) || chatHeadActions.matches(":hover"))
+    ) {
+      return;
+    }
     setChatHeadCollapsed(true);
   }, CHAT_HEAD_HIDE_DELAY);
 }

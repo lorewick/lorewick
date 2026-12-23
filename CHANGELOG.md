@@ -17,6 +17,14 @@
   `<use>`, so they inherit theme and palette colors, look identical on
   Windows/Linux/macOS, and support hover motion without extra assets.
 
+### Fixed
+
+- **Hover-revealed action fields linger briefly** — the chat actions bar,
+  message/card/wizard toolbars and card option actions now keep a 200 ms grace
+  period after the pointer leaves before closing (the left sidebar toggle still
+  responds immediately), so merely passing the pointer over controls no longer
+  makes their fields disappear instantly.
+
 ## [0.5.0-beta.2] — 2026-12-23
 
 ### Fixed

@@ -1405,6 +1405,9 @@ button.primary:disabled {
 :root {
   --font-scale: 1;
   --text-width-scale: 1;
+  /* grace period before a hover-revealed action field closes after the
+     pointer leaves it: a passing hover must not make it vanish instantly */
+  --hover-hide-delay: 200ms;
   --msg-avatar-size: 44px;
   --msg-avatar-radius: 13px;
   --msg-gap: 10px;
@@ -1471,11 +1474,29 @@ button.primary:disabled {
 }
 @media (hover: hover) and (pointer: fine) {
   /* no reserved empty toolbar row on desktop: controls collapse away until
-     the message/card is hovered or keyboard-focused */
+     the message/card is hovered or keyboard-focused. Closing waits for the
+     shared hover grace period first, so merely passing the pointer over a
+     message does not make its toolbar vanish instantly; showing is immediate. */
   .msg-tools {
     max-height: 0;
     margin-top: 0;
     overflow: hidden;
+    transition:
+      opacity 0.15s ease var(--hover-hide-delay),
+      max-height 0s linear var(--hover-hide-delay),
+      margin-top 0s linear var(--hover-hide-delay);
+  }
+  .msg:hover .msg-tools,
+  .msg:focus-within .msg-tools,
+  .msg.checking .msg-tools,
+  .msg.tools-open .msg-tools,
+  .card:hover > .msg-tools,
+  .card:focus-within > .msg-tools,
+  .card.tools-open > .msg-tools,
+  #view-chat.mode-story .story-line:hover .msg-tools,
+  #view-chat.mode-story .story-line:focus-within .msg-tools,
+  #view-chat.mode-story .story-line.tools-open .msg-tools {
+    transition-delay: 0s;
   }
   .msg:hover .msg-tools,
   .msg:focus-within .msg-tools,
@@ -4092,13 +4113,14 @@ body.wp-on #wallpaper {
   gap: 4px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.15s;
+  transition: opacity 0.15s ease var(--hover-hide-delay);
   z-index: 1;
 }
 .card-opt-wrap:hover .card-opt-actions,
 .card-opt-wrap:focus-within .card-opt-actions {
   opacity: 1;
   pointer-events: auto;
+  transition-delay: 0s;
 }
 @media (hover: none) {
   .card-opt-actions {

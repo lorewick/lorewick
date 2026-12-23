@@ -65,7 +65,7 @@ let lorebookUpdating = false; // "Update lorebook" request is waiting for the mo
 let checkSeq = 0; // race token: only the newest /api/history/check owns the busy flag
 let autoScroll = true; // follow the bottom while replies/messages grow
 let lastScrollTop = 0; // previous scroll position (detect user scrolling up)
-const CHAT_HEAD_HIDE_DELAY = 500;
+const CHAT_HEAD_HIDE_DELAY = 600;
 let chatHeadEl = null;
 let chatHeadActions = null;
 let chatHeadToggle = null;
@@ -135,7 +135,7 @@ function syncChatHeadSpace() {
 }
 
 /* The floating chat action field folds to its toggle; hover (desktop, with a
-   500ms leave delay), tap/focus, or the toggle itself opens it, while chat
+   600ms leave delay), tap/focus, or the toggle itself opens it, while chat
    scrolling folds it away so it never sits over the prose. */
 function setChatHeadCollapsed(collapsed) {
   if (!chatHeadEl) return;

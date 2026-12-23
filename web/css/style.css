@@ -1407,7 +1407,7 @@ button.primary:disabled {
   --text-width-scale: 1;
   /* grace period before a hover-revealed action field closes after the
      pointer leaves it: a passing hover must not make it vanish instantly */
-  --hover-hide-delay: 500ms;
+  --hover-hide-delay: 600ms;
   --msg-avatar-size: 44px;
   --msg-avatar-radius: 13px;
   --msg-gap: 10px;
@@ -5016,9 +5016,9 @@ a:focus-visible {
   padding-bottom: var(--chat-composer-space, 152px);
 }
 /* The chat action field collapses to the scene cast + compact toggle and
-   opens on hover (desktop, with a 500ms close delay), on tap/focus
+   opens on hover (desktop, with a 600ms close delay), on tap/focus
    (touch/keyboard), or when its toggle is pressed; scrolling/outside taps
-   fold it away again after the same 500ms hold. */
+   fold it away again after the same 600ms hold. */
 #view-chat .head-actions .chat-head-toggle {
   display: inline-flex;
   align-items: center;

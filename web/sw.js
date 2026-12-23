@@ -7,6 +7,8 @@ const SHELL = [
   "/",
   "/index.html",
   "/css/style.css",
+  "/fonts/NotoSerifDisplay-Regular.woff2",
+  "/fonts/NotoSerifDisplay-Bold.woff2",
   "/favicon.svg",
   "/manifest.webmanifest",
   "/icons/icon-192.png",

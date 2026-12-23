@@ -1,3 +1,21 @@
+/* Lorewick — brand serif (Noto Serif Display, SIL OFL 1.1; subset in /fonts).
+   Served locally so the wordmark and headings render identically offline on
+   every OS (Windows has no Noto Serif Display by default). */
+@font-face {
+  font-family: "Lorewick Serif";
+  src: url("/fonts/NotoSerifDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lorewick Serif";
+  src: url("/fonts/NotoSerifDisplay-Bold.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Lorewick — design system, part 1: themes, base, sidebar.
    Two palettes behind CSS variables: [data-theme="dark"] (default) and
    [data-theme="light"]. main.js resolves the "auto" preference and sets the
@@ -617,10 +635,12 @@ body.side-collapsed .sidebar {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  font-family: "Lorewick Serif", "Noto Serif Display", Georgia, "Times New Roman", serif;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  font-size: calc(17px * var(--font-scale, 1));
+  letter-spacing: 0.015em;
+  font-size: calc(19px * var(--font-scale, 1));
+  line-height: 1.1;
 }
 .brand-logo {
   width: 24px;

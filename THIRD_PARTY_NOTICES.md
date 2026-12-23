@@ -28,3 +28,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+
+## Noto Serif Display
+
+The brand wordmark and headings use a Latin-subset of **Noto Serif Display**
+(Copyright 2010-2020 Google LLC), bundled locally as WOFF2 files in
+`web/fonts/` and `docs/assets/fonts/` and licensed under the SIL Open Font
+License, Version 1.1. The full license text is in `web/fonts/OFL.txt`.

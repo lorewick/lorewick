@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0-beta.2] — 2026-12-23
+
+### Fixed
+
+- **Fast local server scan on Windows** — the fixed loopback allowlist and
+  remembered connections are now probed in parallel with a short 0.6 s TCP
+  connect timeout instead of sequentially at 1.5 s each, so scanning takes
+  about a second instead of ~30 seconds when ports are closed.
+
 ## [0.5.0-beta.1] — 2026-12-23
 
 First public beta release of Lorewick.

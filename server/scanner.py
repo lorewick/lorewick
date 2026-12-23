@@ -19,8 +19,11 @@ review has no doubts about intent):
    "server present, models unknown".
 4. Honest identification: User-Agent "Lorewick/<version> (local AI server
    discovery)" — the server sees who is knocking and why.
-5. Short timeouts (1.5 s), sequential probing, no retries — the machine is
-   not loaded, the network is not flooded.
+5. Short timeouts (0.6 s TCP connect / 1.5 s HTTP) and bounded parallel
+   probing (at most 16 loopback sockets at once), no retries — the machine
+   is not loaded, the network is not flooded. Parallel checks avoid the
+   Windows loopback quirk where connecting to a closed port waits for the
+   timeout instead of failing immediately.
 6. The scan runs only on an explicit user action (a button in Settings) and
    every run is fully logged in journal.jsonl.
 7. Only this is exposed: service name, URL and the model list from the
@@ -33,6 +36,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 from . import storage
 from .version import APP_VERSION
@@ -62,6 +66,8 @@ PORTS = {
 
 USER_AGENT = f"Lorewick/{APP_VERSION} (local AI server discovery)"
 TIMEOUT = 1.5
+CONNECT_TIMEOUT = 0.6
+SCAN_WORKERS = 16
 
 # Sentinel returned by _probe when a server answers 401/403: it is an API
 # server, it just needs a key (reported as "server present, models unknown").
@@ -151,9 +157,13 @@ def _probe(url):
 
 
 def _port_open(host, port):
-    """Cheap TCP check on the user's machine (no HTTP request yet)."""
+    """Cheap TCP check on the user's machine (no HTTP request yet).
+
+    A short connect timeout matters on Windows: connecting to a closed
+    loopback port there waits out the timeout instead of failing at once,
+    so the whole scan runs these checks in parallel below."""
     try:
-        with socket.create_connection((host, port), timeout=TIMEOUT):
+        with socket.create_connection((host, port), timeout=CONNECT_TIMEOUT):
             return True
     except (TimeoutError, OSError):
         return False
@@ -178,17 +188,27 @@ def scan_local():
     Returns [{service, url, models}]. `service` is None for remembered
     addresses (the frontend shows a localized label for those). Exclusively
     127.0.0.1 and its aliases — the external network is not touched at all.
+
+    Checks run in a small bounded thread pool: the allowlist is fixed (15
+    ports) and remembered URLs are capped at 8, so at most 16 local sockets
+    are opened at once, each with a short timeout. Results are kept in the
+    deterministic allowlist-first order.
     """
     found = []
     seen = set()  # (host, port) pairs already reported — no duplicate rows
     started = time.time()
+    tasks = []
+    for port, service in PORTS.items():
+        tasks.append((f"http://127.0.0.1:{port}/v1", service))
+    for url in storage.connections_store.get():
+        tasks.append((str(url), None))
 
     def probe_url(url, service):
         hp = _host_port(url)
-        if hp is None or hp in seen:
-            return
+        if hp is None:
+            return None
         if not _port_open(hp[0], hp[1]):
-            return  # nothing listening here — no server, move on
+            return None  # nothing listening here — no server, move on
         models = _probe(url + "/models")
         if models is None and "/v1" not in (urllib.parse.urlsplit(url).path or ""):
             # a bare host URL: also try the standard /v1 prefix
@@ -196,24 +216,31 @@ def scan_local():
             if models is not None:
                 url = url.rstrip("/") + "/v1"
         if models is None:
-            return  # nothing OpenAI-compatible here (404 / dev server) — skip
-        seen.add(hp)
-        found.append(
-            {
-                "service": service,
-                "url": url,
-                "models": None if models is AUTH_REQUIRED else models,
-            }
-        )
+            return None  # nothing OpenAI-compatible here (404 / dev server)
+        return hp, {
+            "service": service,
+            "url": url,
+            "models": None if models is AUTH_REQUIRED else models,
+        }
 
     storage.log_operation(
         "scan_local_start",
         f"ports={sorted(PORTS)} remembered={len(storage.connections_store.get())}",
     )
-    for port, service in PORTS.items():
-        probe_url(f"http://127.0.0.1:{port}/v1", service)
-    for url in storage.connections_store.get():
-        probe_url(str(url), None)
+    if tasks:
+        workers = min(SCAN_WORKERS, len(tasks))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(lambda item: probe_url(*item), tasks))
+    else:
+        results = []
+    for result in results:
+        if not result:
+            continue
+        hp, entry = result
+        if hp in seen:
+            continue
+        seen.add(hp)
+        found.append(entry)
     storage.log_operation(
         "scan_local_done", f"found={len(found)} secs={round(time.time() - started, 1)}"
     )

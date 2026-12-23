@@ -124,6 +124,21 @@ class ScanLocalTests(ScannerTestBase):
         self.assertEqual(len(rows_1234), 1)
         self.assertEqual(rows_1234[0]["service"], "LM Studio")  # named wins
 
+    def test_ports_are_probed_in_parallel(self):
+        # two ports wait for each other: sequential probing would deadlock
+        # and fail via BrokenBarrierError; the pool lets both pass
+        barrier = threading.Barrier(2, timeout=2)
+        watched = {1234, 11434}
+
+        def fake_open(host, port):
+            if port in watched:
+                barrier.wait()
+            return False
+
+        self.m_open.side_effect = fake_open
+        self.assertEqual(scanner.scan_local(), [])
+        self.assertFalse(barrier.broken)
+
     def test_remembered_url_without_v1_gets_prefix(self):
         scanner.remember("http://127.0.0.1:9123")
         self.m_open.side_effect = lambda host, port: port == 9123

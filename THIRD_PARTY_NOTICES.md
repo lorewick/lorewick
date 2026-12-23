@@ -30,9 +30,10 @@ SOFTWARE.
 ```
 
 
-## Noto Serif Display
+## Noto Serif / Noto Serif Display
 
-The brand wordmark and headings use a Latin-subset of **Noto Serif Display**
-(Copyright 2010-2020 Google LLC), bundled locally as WOFF2 files in
-`web/fonts/` and `docs/assets/fonts/` and licensed under the SIL Open Font
-License, Version 1.1. The full license text is in `web/fonts/OFL.txt`.
+The app wordmark uses **Noto Serif Bold** (`web/fonts/NotoSerif-Bold.woff2`),
+and the landing-page headings use **Noto Serif Display**
+(`docs/assets/fonts/`), both Copyright 2010-2020 Google LLC and licensed under
+the SIL Open Font License, Version 1.1. The full license text is in
+`web/fonts/OFL.txt`.

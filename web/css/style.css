@@ -1,17 +1,12 @@
-/* Lorewick — brand serif (Noto Serif Display, SIL OFL 1.1; subset in /fonts).
-   Served locally so the wordmark and headings render identically offline on
-   every OS (Windows has no Noto Serif Display by default). */
+/* Lorewick — app wordmark serif (Noto Serif Bold, SIL OFL 1.1).
+   Noto Serif is the text-optimized sibling of the site's Noto Serif Display:
+   its lower stroke contrast stays crisp and solid at sidebar sizes on 1x
+   displays instead of dissolving into hairline serifs. Served locally so it
+   renders identically offline on every OS. */
 @font-face {
-  font-family: "Lorewick Serif";
-  src: url("/fonts/NotoSerifDisplay-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Lorewick Serif";
-  src: url("/fonts/NotoSerifDisplay-Bold.woff2") format("woff2");
-  font-weight: 600 800;
+  font-family: "Lorewick Text Serif";
+  src: url("/fonts/NotoSerif-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -636,16 +631,16 @@ body.side-collapsed .sidebar {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-family: "Lorewick Serif", "Noto Serif Display", Georgia, "Times New Roman", serif;
+  font-family: "Lorewick Text Serif", "Noto Serif", Georgia, "Times New Roman", serif;
   font-weight: 700;
-  letter-spacing: 0.015em;
-  font-size: calc(19px * var(--font-scale, 1));
-  line-height: 1.1;
+  letter-spacing: 0.01em;
+  font-size: calc(21px * var(--font-scale, 1));
+  line-height: 1.12;
 }
 .brand-logo {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+  width: 26px;
+  height: 26px;
+  border-radius: 7.5px;
   flex: none;
   display: block;
 }

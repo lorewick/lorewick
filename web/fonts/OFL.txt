@@ -1,6 +1,6 @@
-Noto Serif Display
+Noto Serif (app wordmark) and Noto Serif Display (site headings)
 Copyright 2010-2020 Google LLC. Noto is a trademark of Google Inc.
-Source: https://fonts.google.com/noto/specimen/Noto+Serif+Display
+Source: https://fonts.google.com/noto
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

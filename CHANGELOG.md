@@ -4,10 +4,10 @@
 
 ### Changed
 
-- **Brand serif font** — the app wordmark and landing-page headings now use
-  Noto Serif Display (SIL OFL), bundled locally as 13 KB Latin-subset WOFF2
-  files so the logo font renders identically offline on Windows, Linux and
-  macOS without any external font requests.
+- **Brand serif font** — the app wordmark uses the text-optimized Noto Serif
+  Bold (21px) while the landing page keeps Noto Serif Display for large
+  headings, both SIL OFL and bundled locally as WOFF2 files so they render
+  identically offline on Windows, Linux and macOS without external requests.
 - **Refined icon set** — the UI now uses a polished Duotone icon family
   (Phosphor Icons, MIT; see `THIRD_PARTY_NOTICES.md`) with soft tonal fills
   and rounded geometry in the Lorewick palette. Icons are defined once in

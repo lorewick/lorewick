@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lorewick — local stories with a lorebook memory</title>
+    <meta
+      name="description"
+      content="Lorewick is a local, zero-dependency studio for long stories and roleplay. A lorebook memory keeps your world, characters and plot coherent from the first scene to the last."
+    />
+    <meta name="theme-color" content="#101014" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <link rel="canonical" href="https://lorewick.github.io/lorewick/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lorewick — local stories with a lorebook memory" />
+    <meta
+      property="og:description"
+      content="Local stories with a lorebook memory. Stories, kept."
+    />
+    <meta property="og:image" content="https://lorewick.github.io/lorewick/assets/lorewick-social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="./" aria-label="Lorewick home">
+        <img src="assets/favicon.svg" alt="" width="28" height="28" />
+        <span>Lorewick</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="https://github.com/lorewick/lorewick">GitHub</a>
+        <a href="https://github.com/lorewick/lorewick/releases">Releases</a>
+        <a href="https://github.com/lorewick/lorewick#readme">Docs</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img
+          class="hero-art"
+          src="assets/lorewick-social.png"
+          alt="Lorewick — Stories, kept."
+          width="1280"
+          height="640"
+        />
+        <p class="eyebrow">Local stories with a lorebook memory</p>
+        <h1>Stories that remember.</h1>
+        <p class="lead">
+          Lorewick is a quiet, local studio for long stories and roleplay. It keeps a
+          structured story bible — characters, places, plot threads — and weaves the
+          right entries into every prompt, so your world stays coherent from the first
+          scene to the last.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/lorewick/lorewick/releases"
+            >Download 0.5.0 beta</a
+          >
+          <a class="btn ghost" href="https://github.com/lorewick/lorewick">View on GitHub</a>
+        </div>
+        <p class="note">MIT license · Python 3.12 · zero runtime dependencies</p>
+      </section>
+
+      <section class="features" aria-label="Features">
+        <article class="card">
+          <span class="ico" aria-hidden="true">📖</span>
+          <h2>A living lorebook</h2>
+          <p>
+            Characters, locations and plot entries live in a clean, human-readable
+            story bible. Keyword-triggered lore and constant facts reach the model
+            exactly when they matter.
+          </p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🎲</span>
+          <h2>Two ways to play</h2>
+          <p>
+            <strong>Story</strong> turns your plot directions into literary prose.
+            <strong>Roleplay</strong> makes the model a game master who runs the world
+            while you play one hero — and never speaks for you.
+          </p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🕯</span>
+          <h2>Yours, privately</h2>
+          <p>
+            Everything runs on your machine against any OpenAI-compatible model server,
+            local or remote. Your stories live in plain JSON files you can read, back up
+            and move.
+          </p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🪶</span>
+          <h2>Zero dependencies</h2>
+          <p>
+            A pure Python standard-library backend and vanilla ES modules. No pip
+            installs, no bundler, no build step — just run <code>./run.sh</code> or
+            <code>run.cmd</code>.
+          </p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🔄</span>
+          <h2>Continuity tools</h2>
+          <p>
+            Automatic recaps, a chronicle memory, scene directors, character cards,
+            semantic recall, backups and export to TXT, Markdown, HTML, JSON and EPUB.
+          </p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🌍</span>
+          <h2>Speaks your language</h2>
+          <p>
+            English by default, with 13 additional interface locales. One setting
+            drives the interface language, and the story language follows it unless
+            you set a separate one in Settings — plus an opt-in LAN mode for phones
+            and tablets.
+          </p>
+        </article>
+      </section>
+
+      <section class="quickstart">
+        <div>
+          <p class="eyebrow">Quick start</p>
+          <h2>Three commands to a new world.</h2>
+          <p class="lead small">
+            Download the release archive, unpack it, and start the local server. Lorewick
+            opens in your browser at <code>http://127.0.0.1:8766/</code>.
+          </p>
+          <p class="note">
+            <a href="https://github.com/lorewick/lorewick#readme">Full setup guide in the README →</a>
+          </p>
+          <p class="platform-note">
+            <strong>Beta 0.5.0:</strong> interfaces and data formats may still evolve. Linux and
+            Windows are tested in practice; macOS is not yet verified in practice.
+          </p>
+        </div>
+        <pre><code>./run.sh            # Linux / macOS
+run.cmd             # Windows
+python3 run.py      # or run the server directly</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Lorewick</span>
+      <span class="dot">·</span>
+      <a href="https://github.com/lorewick/lorewick">GitHub</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/lorewick/lorewick/blob/main/LICENSE">MIT License</a>
+      <span class="dot">·</span>
+      <span>Stories, kept.</span>
+    </footer>
+  </body>
+</html>

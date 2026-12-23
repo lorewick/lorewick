@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-palette="everyday">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lorewick — local stories with a lorebook memory</title>
+    <meta name="description" content="Lorewick — local stories with a lorebook memory." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#16161c" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- P1-15: first tab stop — jumps the keyboard user past the navigation -->
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+    <!-- per-story wallpaper: a blurred cover fill, the sharp image (moved by the
+     arrow pad / drag in Settings) and a palette-tinted scrim on top so text
+     stays readable over any picture. Painted behind everything (z-index -1);
+     main.js toggles body.wp-on — the settings view hides it. -->
+    <div id="wallpaper" aria-hidden="true">
+      <div id="wp-blur" class="wp-layer"></div>
+      <div id="wp-sharp"></div>
+      <div id="wp-scrim" class="wp-layer"></div>
+    </div>
+    <div class="app">
+      <aside id="sidebar" class="sidebar">
+        <div class="side-top">
+          <div class="brand">
+            <img class="brand-logo" src="/favicon.svg" alt="" width="24" height="24" />
+            <span>Lorewick</span>
+          </div>
+          <button
+            type="button"
+            id="btn-lock"
+            class="icon-btn lock-btn hidden"
+            data-i18n-title="lock.lock"
+            data-i18n-aria="lock.lock"
+            aria-label="Lock"
+            title=""
+          >
+            <span data-icon="lock"></span>
+          </button>
+        </div>
+
+        <div class="profiles">
+          <div class="profile-picker">
+            <button
+              type="button"
+              id="profile-trigger"
+              class="profile-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="profile-menu"
+              data-i18n-title="profile.title"
+              title="Active story (profile)"
+            >
+              <span class="sr-only" data-i18n="profile.title">Active story (profile)</span>
+              <span
+                class="profile-trigger-ico"
+                id="profile-trigger-ico"
+                aria-hidden="true"
+                data-icon="book-open"
+              ></span>
+              <span class="profile-trigger-name" id="profile-trigger-name"></span>
+              <svg
+                class="profile-trigger-chev"
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m4 6 4 4 4-4" />
+              </svg>
+            </button>
+            <!-- [html-validate-disable-next prefer-native-element] -->
+            <div
+              id="profile-menu"
+              class="profile-menu"
+              role="listbox"
+              aria-label="Stories"
+              data-i18n-aria="profile.list"
+              hidden
+            ></div>
+          </div>
+          <div class="profile-actions">
+            <button
+              type="button"
+              id="btn-profile-new"
+              class="icon-btn"
+              data-i18n-title="profile.new"
+              data-i18n-aria="profile.new"
+              aria-label="New story"
+              title="New story"
+            >
+              <span data-icon="plus"></span>
+            </button>
+            <button
+              type="button"
+              id="btn-profile-rename"
+              class="icon-btn"
+              data-i18n-title="profile.rename"
+              data-i18n-aria="profile.rename"
+              aria-label="Rename story"
+              title="Rename story"
+            >
+              <span data-icon="pencil"></span>
+            </button>
+            <button
+              type="button"
+              id="btn-profile-del"
+              class="icon-btn danger"
+              data-i18n-title="profile.delete"
+              data-i18n-aria="profile.delete"
+              aria-label="Delete story"
+              title="Delete story"
+            >
+              <span data-icon="trash"></span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button type="button" class="nav-btn active" data-view="chat">
+            <span class="nav-ico" data-icon="chat"></span><span data-i18n="nav.chat">Chat</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="lorebook">
+            <span class="nav-ico" data-icon="books"></span
+            ><span data-i18n="nav.lorebook">World</span><span id="lb-count" class="badge"></span>
+          </button>
+          <button type="button" class="nav-btn" data-view="wizard">
+            <span class="nav-ico" data-icon="wand"></span><span data-i18n="nav.wizard">Wizard</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="settings">
+            <span class="nav-ico" data-icon="sliders"></span
+            ><span data-i18n="nav.settings">Settings</span>
+          </button>
+        </nav>
+
+        <!-- the single hide/show handle: floats at the vertical centre of the
+         sidebar and only flips its chevron 180° with the panel state (CSS) -->
+        <button
+          type="button"
+          id="btn-collapse"
+          class="icon-btn side-toggle"
+          title=""
+          aria-label="Toggle sidebar"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 3.5 5.5 8l4.5 4.5" />
+          </svg>
+        </button>
+
+        <div class="side-bottom">
+          <!-- one compact line: dot + model · thinking + connection state -->
+          <button
+            type="button"
+            id="model-chip"
+            class="model-chip"
+            title=""
+            aria-label="Model connection"
+          >
+            <span id="status-dot" class="dot off"></span>
+            <span id="model-chip-txt"></span>
+          </button>
+          <button
+            type="button"
+            id="btn-theme"
+            class="icon-btn theme-btn"
+            title=""
+            aria-label="Switch theme"
+          >
+            <span data-icon="sun"></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main" id="main" tabindex="-1">
+        <!-- ================= CHAT ================= -->
+        <section id="view-chat" class="view active">
+          <header class="view-head head-collapsed">
+            <h1 data-i18n="chat.title">Story</h1>
+            <div class="head-actions" id="chat-head-actions">
+              <div class="chat-cast" id="chat-cast">
+                <button
+                  type="button"
+                  id="btn-user-character"
+                  class="ghost cast-btn cast-user hidden"
+                  aria-label="Your character"
+                  title="Your character"
+                >
+                  <span class="cast-slot cast-user-slot" id="cast-user-slot"></span>
+                </button>
+                <button
+                  type="button"
+                  id="btn-char-active"
+                  class="ghost cast-btn cast-npc"
+                  aria-label="Characters in the scene"
+                  title="Characters in the scene"
+                >
+                  <span class="cast-slot cast-stack" id="cast-npc-slot"></span>
+                </button>
+              </div>
+              <button
+                type="button"
+                id="btn-scene-next"
+                class="ghost hidden"
+                data-i18n-title="chat.scene_next_title"
+                title="Let the scene continue for one more short beat"
+              >
+                <span class="ico"><span data-icon="clapper"></span></span
+                ><span class="txt" data-i18n="chat.scene_next">Continue scene</span>
+              </button>
+              <button type="button" id="btn-commit" class="ghost">
+                <span class="ico"><span data-icon="scroll"></span></span
+                ><span class="txt" data-i18n="chat.commit">To lorebook</span>
+              </button>
+              <button type="button" id="btn-update-lb" class="ghost">
+                <span class="ico"><span data-icon="brain"></span></span
+                ><span class="txt" data-i18n="chat.update_lb">Update lorebook</span>
+              </button>
+              <button
+                type="button"
+                id="btn-search"
+                class="icon-btn"
+                data-i18n-title="search.title"
+                data-i18n-aria="search.title"
+                aria-label="Search the story"
+                title="Search the story"
+              >
+                <span data-icon="search"></span>
+              </button>
+              <button type="button" id="btn-export" class="ghost">
+                <span class="ico"><span data-icon="upload"></span></span
+                ><span class="txt" data-i18n="chat.export">Export</span>
+              </button>
+              <button
+                type="button"
+                id="btn-clear"
+                class="icon-btn danger"
+                data-i18n-title="chat.clear"
+                data-i18n-aria="chat.clear"
+                aria-label="Clear the chat history"
+                title="Clear the chat history"
+              >
+                <span data-icon="trash"></span>
+              </button>
+              <button
+                type="button"
+                id="btn-chat-head"
+                class="chat-head-toggle"
+                aria-expanded="false"
+                aria-controls="chat-head-actions"
+                aria-label="Chat actions"
+                data-i18n-aria="chat.head_toggle"
+                data-i18n-title="chat.head_toggle"
+                title="Chat actions"
+              >
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path
+                    d="M3.5 6l4.5 4.5L12.5 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </header>
+          <div id="messages" class="messages" role="log" aria-live="off"></div>
+          <!-- P1-17: the generation state is announced through this polite live
+           region; the message list stays aria-live="off" so streaming tokens
+           never spam a screen reader (the history stays readable manually) -->
+          <div id="chat-status" class="sr-only" role="status" aria-live="polite"></div>
+          <div id="empty-chat" class="empty hidden">
+            <div class="empty-ico"><span data-icon="pen-nib"></span></div>
+            <div class="empty-title" data-i18n="chat.empty_title">
+              The story begins with your first line
+            </div>
+            <div class="empty-hint" data-i18n="chat.empty_hint">
+              Write what happens next — the model continues the scene and remembers the world
+              through the lorebook. No world yet? Start with the Wizard.
+            </div>
+            <button type="button" id="btn-empty-wizard" class="ghost" data-i18n="chat.empty_wizard">
+              Open the Wizard
+            </button>
+          </div>
+          <div id="composer-dock" class="composer-dock">
+            <div id="chat-queue" class="queue hidden"></div>
+            <div id="chat-attachments" class="composer-attachments hidden"></div>
+            <div class="composer">
+              <textarea
+                id="input"
+                rows="1"
+                spellcheck="true"
+                data-type-focus="100"
+                data-i18n-ph="chat.input_ph"
+                placeholder="What happens next?… (Ctrl+↵ — queue)"
+              ></textarea>
+              <button
+                id="btn-attach"
+                class="icon-btn attach-btn"
+                type="button"
+                data-i18n-title="chat.attach_image"
+                data-i18n-aria="chat.attach_image"
+                title="Attach image"
+                aria-label="Attach image"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2.2" y="3" width="11.6" height="10" rx="2" />
+                  <circle cx="5.6" cy="6.2" r="1.1" />
+                  <path d="M2.8 11.2 6 8.4l2.2 1.9 2.1-2.1 2.9 2.8" />
+                </svg>
+              </button>
+              <input
+                type="file"
+                id="chat-file"
+                class="sr-only"
+                accept="image/png,image/jpeg,image/webp"
+                multiple
+                tabindex="-1"
+                aria-hidden="true"
+              />
+              <button
+                id="btn-mic"
+                class="icon-btn mic-btn hidden"
+                type="button"
+                data-i18n-title="dictation.start"
+                title=""
+                aria-label="Start dictation"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3.5 6.5v3M6.5 4v8M9.5 5v6M12.5 6.5v3" />
+                </svg>
+              </button>
+              <div class="send-slot">
+                <button
+                  type="button"
+                  id="btn-send"
+                  class="send-btn"
+                  data-i18n-title="chat.send"
+                  title="Send"
+                  aria-label="Send"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3.5 10 8 5.5l4.5 4.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="btn-stop"
+                  class="send-btn stop hidden"
+                  data-i18n-title="chat.stop"
+                  title="Stop"
+                  aria-label="Stop"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                    <rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="btn-bottom"
+            class="scroll-bottom hidden"
+            data-i18n-title="chat.to_bottom"
+            data-i18n-aria="chat.to_bottom"
+            title="To the last message"
+            aria-label="To the last message"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 2.5v10.5" />
+              <path d="M4 9l4 4 4-4" />
+            </svg>
+          </button>
+        </section>
+
+        <!-- ================= WORLD (lorebook + characters) ================= -->
+        <section id="view-lorebook" class="view">
+          <header class="view-head">
+            <h1 data-i18n="lb.title">World &amp; characters</h1>
+            <div class="head-actions">
+              <label for="lb-filter" class="sr-only" data-i18n="lb.filter_label"
+                >Search entries</label
+              >
+              <input
+                id="lb-filter"
+                type="search"
+                data-type-focus="100"
+                data-i18n-ph="lb.filter_ph"
+                placeholder="Search entries, keys, characters…"
+              />
+              <button type="button" id="btn-memory-inspect" class="ghost">
+                <span class="ico"><span data-icon="brain"></span></span
+                ><span data-i18n="memory.open">Memory</span>
+              </button>
+              <button type="button" id="btn-world-import" class="ghost">
+                <span class="ico"><span data-icon="download"></span></span
+                ><span data-i18n="lb.import">Import</span>
+              </button>
+              <button type="button" id="btn-world-export" class="ghost">
+                <span class="ico"><span data-icon="upload"></span></span
+                ><span data-i18n="lb.export">Export</span>
+              </button>
+              <button type="button" id="btn-user-add" class="ghost hidden">
+                <span class="ico"><span data-icon="user"></span></span
+                ><span data-i18n="ch.user">Player</span>
+              </button>
+              <button type="button" id="btn-ch-add" class="ghost">
+                <span class="ico"><span data-icon="mask"></span></span
+                ><span data-i18n="ch.npc">NPC</span>
+              </button>
+              <button type="button" id="btn-lb-add" class="primary">
+                <span class="ico"><span data-icon="plus"></span></span
+                ><span data-i18n="lb.add">Entry</span>
+              </button>
+              <input
+                id="world-file"
+                type="file"
+                accept=".json,.png,.jsonl,application/json,image/png,application/x-ndjson"
+                class="hidden"
+              />
+            </div>
+          </header>
+          <details id="lb-hints" class="world-fold">
+            <summary class="world-fold-summary">
+              <span data-i18n="lb.hint_toggle">Hints</span>
+            </summary>
+            <div class="world-fold-body">
+              <div id="lb-match-hint" class="world-hint" data-i18n="lb.match_hint">
+                Entries join the context automatically when their keys appear in recent messages —
+                nothing to configure.
+              </div>
+              <div id="lb-import-hint" class="import-hint" data-i18n="lb.import_hint">
+                Import takes SillyTavern V2 cards (JSON or PNG with a "chara" chunk), legacy V1
+                JSON, world books (entries array) and SillyTavern chat JSONL (imported as a new
+                story). Looking for characters? Search "sillytavern character card png" — catalogs
+                like chub.ai hand out exactly those PNGs.
+              </div>
+            </div>
+          </details>
+          <div id="lb-kinds" class="tag-filter"></div>
+          <details id="lb-tags-fold" class="world-fold" hidden>
+            <summary class="world-fold-summary">
+              <span data-i18n="lb.tags_toggle">Tags</span>
+              <span id="lb-tags-meta" class="world-fold-meta"></span>
+            </summary>
+            <div id="lb-tags" class="tag-filter world-fold-body"></div>
+          </details>
+          <div class="view-scroll">
+            <div id="lb-list" class="cards"></div>
+            <div id="empty-lb" class="empty hidden">
+              <div class="empty-ico"><span data-icon="books"></span></div>
+              <div class="empty-title" data-i18n="lb.empty_title">Nothing here yet</div>
+              <div class="empty-hint" data-i18n="lb.empty_hint">
+                Add lore entries or character cards by hand, import a saved file, or let the Wizard
+                gather your world through conversation.
+              </div>
+              <button
+                type="button"
+                id="btn-empty-lb-wizard"
+                class="ghost"
+                data-i18n="chat.empty_wizard"
+              >
+                Open the Wizard
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= WIZARD ================= -->
+        <section id="view-wizard" class="view">
+          <header class="view-head">
+            <h1 data-i18n="wizard.title">Lorebook wizard</h1>
+            <div class="head-actions">
+              <button type="button" id="btn-wiz-char" class="ghost">
+                <span class="ico"><span data-icon="mask"></span></span
+                ><span data-i18n="wizard.char_btn">Character card</span>
+              </button>
+              <button type="button" id="btn-wiz-reset" class="ghost danger">
+                <span class="ico"><span data-icon="undo"></span></span
+                ><span data-i18n="wizard.reset">Reset</span>
+              </button>
+              <button
+                type="button"
+                id="btn-wiz-finish"
+                class="primary hidden"
+                data-i18n-title="wizard.finish_title"
+                title="Turn the answers into lorebook entries"
+              >
+                <span class="ico"><span data-icon="sparkles"></span></span
+                ><span data-i18n="wizard.finish">Finish</span>
+              </button>
+            </div>
+          </header>
+          <div class="wiz-tabs">
+            <button type="button" class="wiz-tab active" data-wmode="chat">
+              <span class="ico"><span data-icon="chat"></span></span
+              ><span data-i18n="wizard.tab_chat">Free chat</span>
+            </button>
+            <button type="button" class="wiz-tab" data-wmode="form">
+              <span class="ico"><span data-icon="clipboard"></span></span
+              ><span data-i18n="wizard.tab_form">Questionnaire</span>
+            </button>
+          </div>
+          <div id="wiz-chat-panel" class="wiz-panel active">
+            <div class="wiz-hint" data-i18n="wizard.chat_hint">
+              Write about the world and its characters as it comes — in your own words, in pieces.
+              The model will ask guiding questions and add new facts to the lorebook itself — about
+              the world and about the characters. A character card can be drafted from the answers
+              too.
+            </div>
+            <div id="wiz-chat-msgs" class="messages"></div>
+            <div class="composer-dock">
+              <div id="wiz-queue" class="queue hidden"></div>
+              <div class="composer">
+                <textarea
+                  id="wiz-chat-input"
+                  rows="1"
+                  spellcheck="true"
+                  data-type-focus="100"
+                  data-i18n-ph="wizard.chat_ph"
+                  placeholder="Tell me about the world… (Ctrl+↵ — queue)"
+                ></textarea>
+                <button
+                  id="btn-wiz-mic"
+                  class="icon-btn mic-btn hidden"
+                  type="button"
+                  data-i18n-title="dictation.start"
+                  title=""
+                  aria-label="Start dictation"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3.5 6.5v3M6.5 4v8M9.5 5v6M12.5 6.5v3" />
+                  </svg>
+                </button>
+                <div class="send-slot">
+                  <button
+                    type="button"
+                    id="btn-wiz-chat-send"
+                    class="send-btn"
+                    data-i18n-title="chat.send"
+                    title="Send"
+                    aria-label="Send"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 12.5v-9M4 7l4-4 4 4" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-wiz-chat-stop"
+                    class="send-btn stop hidden"
+                    data-i18n-title="chat.stop"
+                    title="Stop"
+                    aria-label="Stop"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                      <rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="wiz-form-panel" class="wiz-panel">
+            <div class="view-scroll">
+              <div id="wiz-progress" class="progress"></div>
+              <div class="wizard-body">
+                <div id="wiz-question" class="wiz-question"></div>
+                <textarea
+                  id="wiz-answer"
+                  spellcheck="true"
+                  data-type-focus="100"
+                  data-i18n-ph="wizard.form_ph"
+                  placeholder="Write however you like — on the final step the model turns it into neat lorebook entries."
+                ></textarea>
+                <div class="wiz-actions">
+                  <button type="button" id="btn-wiz-back" class="ghost">
+                    <span data-i18n="wizard.back">← Back</span>
+                  </button>
+                  <button type="button" id="btn-wiz-next" class="primary">
+                    <span data-i18n="wizard.next">Save and continue →</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SETTINGS ================= -->
+        <section id="view-settings" class="view">
+          <div class="view-scroll">
+            <header class="view-head"><h1 data-i18n="settings.title">Settings</h1></header>
+            <div class="settings">
+              <section class="set-card">
+                <h2 class="set-title" data-i18n="settings.sec_interface">Interface</h2>
+                <label
+                  ><span data-i18n="settings.language">Language</span>
+                  <select id="cfg-lang">
+                    <option value="en">English</option>
+                    <option value="ru">Русский</option>
+                    <option value="es">Español</option>
+                    <option value="pt-BR">Português (Brasil)</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fr">Français</option>
+                    <option value="it">Italiano</option>
+                    <option value="pl">Polski</option>
+                    <option value="uk">Українська</option>
+                    <option value="tr">Türkçe</option>
+                    <option value="zh-Hans">简体中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="id">Bahasa Indonesia</option>
+                  </select>
+                  <span class="note" data-i18n="settings.language_note"
+                    >The interface language. The story language is set separately below.</span
+                  >
+                </label>
+
+                <label
+                  ><span data-i18n="settings.story_lang">Story language</span>
+                  <select id="cfg-storylang">
+                    <option value="" data-i18n="settings.story_lang_follow">
+                      Same as the interface language
+                    </option>
+                    <option value="en">English</option>
+                    <option value="ru">Русский</option>
+                    <option value="es">Español</option>
+                    <option value="pt-BR">Português (Brasil)</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fr">Français</option>
+                    <option value="it">Italiano</option>
+                    <option value="pl">Polski</option>
+                    <option value="uk">Українська</option>
+                    <option value="tr">Türkçe</option>
+                    <option value="zh-Hans">简体中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="id">Bahasa Indonesia</option>
+                  </select>
+                  <span class="note" data-i18n="settings.story_lang_note"
+                    >The language the model writes the story in. Leave it on “same as the interface”
+                    unless you want the story in another language.</span
+                  >
+                </label>
+
+                <label class="row"
+                  ><input id="cfg-auto-check" type="checkbox" />
+                  <span data-i18n="settings.auto_check"
+                    >Auto-check replies (spelling and insertions)</span
+                  >
+                  <span class="note" data-i18n="settings.auto_check_note"
+                    >After each new reply the model proofreads it and fixes typos or foreign
+                    insertions before saving. You can undo a correction from the message
+                    tools.</span
+                  >
+                </label>
+
+                <label
+                  ><span data-i18n="settings.theme">Theme</span>
+                  <select id="cfg-theme">
+                    <option value="auto" data-i18n="settings.theme_auto">Auto (system)</option>
+                    <option value="dark" data-i18n="settings.theme_dark">Dark</option>
+                    <option value="light" data-i18n="settings.theme_light">Light</option>
+                  </select>
+                  <span class="note" data-i18n="settings.theme_note"
+                    >Stored in the browser only.</span
+                  >
+                </label>
+
+                <label
+                  ><span data-i18n="settings.font_scale">Font size</span>
+                  <select id="cfg-font-scale">
+                    <option value="100">100%</option>
+                    <option value="110">110%</option>
+                    <option value="125">125%</option>
+                    <option value="150">150%</option>
+                  </select>
+                  <span class="note" data-i18n="settings.font_scale_note"
+                    >Scales all text in the interface. Stored in this browser.</span
+                  >
+                </label>
+
+                <label
+                  ><span data-i18n="settings.text_width">Text field width</span>
+                  <select id="cfg-text-width">
+                    <option value="100">100%</option>
+                    <option value="150">+50%</option>
+                    <option value="200">+100%</option>
+                  </select>
+                  <span class="note" data-i18n="settings.text_width_note"
+                    >Widens the chat column and input field. Stored in this browser.</span
+                  >
+                </label>
+
+                <!-- palette styles × day/night; cards and swatches are rendered by
+               settings.js (renderPalGrid) -->
+                <div class="pal-field">
+                  <span class="pal-title" data-i18n="settings.palette">Palette</span>
+                  <div id="pal-grid" class="pal-grid" role="radiogroup"></div>
+                  <span class="note" data-i18n="settings.palette_note"
+                    >Day and night variants of each style. Each story keeps its own palette.</span
+                  >
+                </div>
+
+                <!-- Wallpaper (per story): a live preview tile (drag it to move the
+               picture) + an arrow pad for the same. The image is processed in
+               the browser (resized, soft edges) and stored with the profile —
+               wiring lives in js/wallpaper.js. -->
+                <div class="wp-block">
+                  <span class="wp-title" data-i18n="settings.wallpaper">Wallpaper</span>
+                  <div class="wp-row">
+                    <div
+                      id="wp-preview"
+                      class="wp-preview"
+                      data-i18n-title="settings.wp_drag"
+                      title=""
+                    >
+                      <div class="wp-p-blur"></div>
+                      <div class="wp-p-sharp"></div>
+                      <div class="wp-p-scrim"></div>
+                      <!-- scene mockup: a miniature roleplay chat laid over the
+                     wallpaper with the same surfaces the real view uses
+                     (opaque cards, transparent gaps) — the picture is seen
+                     in place, behind the bubbles. Decorative only: drag on
+                     the tile itself still moves the picture. -->
+                      <div class="wp-scene" aria-hidden="true">
+                        <div class="ws-side">
+                          <span class="ws-brand"><img src="/favicon.svg" alt="" /></span>
+                          <span class="ws-nav"
+                            ><i class="on"><span data-icon="chat"></span></i
+                            ><i><span data-icon="books"></span></i
+                            ><i><span data-icon="wand"></span></i
+                            ><i><span data-icon="sliders"></span></i
+                          ></span>
+                          <span class="ws-chip"></span>
+                        </div>
+                        <div class="ws-main">
+                          <div class="ws-head">
+                            <b data-i18n="chat.title">Story</b
+                            ><span class="ws-pill"><span data-icon="mask"></span></span>
+                          </div>
+                          <div class="ws-msgs">
+                            <div class="ws-row user">
+                              <span class="ws-bub" data-i18n="settings.wp_scene_user"
+                                >Are you sure we should go in?</span
+                              >
+                            </div>
+                            <div class="ws-row ai">
+                              <span class="ws-who" data-i18n="settings.wp_scene_who">GM</span
+                              ><span class="ws-bub" data-i18n="settings.wp_scene_ai"
+                                >The door gives way with a long groan of rusted hinges.</span
+                              >
+                            </div>
+                          </div>
+                          <div class="ws-composer">
+                            <span class="ws-ph" data-i18n="settings.wp_scene_input"
+                              >Write a message…</span
+                            ><i class="ws-send"></i>
+                          </div>
+                        </div>
+                      </div>
+                      <div id="wp-preview-empty" class="wp-p-empty">
+                        <span data-icon="image"></span>
+                      </div>
+                    </div>
+                    <div class="wp-pad" data-i18n-title="settings.wp_pad" title="" role="group">
+                      <button
+                        type="button"
+                        class="wp-btn wp-up"
+                        data-wp-dir="up"
+                        data-i18n-title="settings.wp_up"
+                        data-i18n-aria="settings.wp_up"
+                        title=""
+                      >
+                        ▲
+                      </button>
+                      <button
+                        type="button"
+                        class="wp-btn wp-left"
+                        data-wp-dir="left"
+                        data-i18n-title="settings.wp_left"
+                        data-i18n-aria="settings.wp_left"
+                        title=""
+                      >
+                        ◀
+                      </button>
+                      <button
+                        type="button"
+                        class="wp-btn wp-mid"
+                        id="wp-reset"
+                        data-i18n-title="settings.wp_reset"
+                        data-i18n-aria="settings.wp_reset"
+                        title=""
+                      >
+                        ⌖
+                      </button>
+                      <button
+                        type="button"
+                        class="wp-btn wp-right"
+                        data-wp-dir="right"
+                        data-i18n-title="settings.wp_right"
+                        data-i18n-aria="settings.wp_right"
+                        title=""
+                      >
+                        ▶
+                      </button>
+                      <button
+                        type="button"
+                        class="wp-btn wp-down"
+                        data-wp-dir="down"
+                        data-i18n-title="settings.wp_down"
+                        data-i18n-aria="settings.wp_down"
+                        title=""
+                      >
+                        ▼
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wp-actions">
+                    <button id="btn-wp-pick" class="ghost" type="button">
+                      <span class="ico"><span data-icon="image"></span></span
+                      ><span data-i18n="settings.wp_pick">Choose image…</span>
+                    </button>
+                    <button id="btn-wp-remove" class="ghost danger" type="button">
+                      <span class="ico"><span data-icon="trash"></span></span
+                      ><span data-i18n="settings.wp_remove">Remove</span>
+                    </button>
+                  </div>
+                  <input id="wp-file" type="file" accept="image/*" class="hidden" />
+                  <span class="note" data-i18n="settings.wp_scene_cap"
+                    >Scene preview — a sample chat over the picture: this is how it will sit behind
+                    the real chat.</span
+                  >
+                  <div class="field">
+                    <div class="field-head">
+                      <label for="cfg-wp-scale" data-i18n="settings.wp_scale">Image scale</label>
+                      <output id="cfg-wp-scale-out">100%</output>
+                    </div>
+                    <input id="cfg-wp-scale" type="range" min="50" max="200" step="5" value="100" />
+                    <span class="note" data-i18n="settings.wp_scale_note"
+                      >Zoom of the sharp picture over the blurred fill. The edges stay blurred
+                      either way, so the transition never shows.</span
+                    >
+                  </div>
+                  <span class="note" data-i18n="settings.wallpaper_note"
+                    >Each story keeps its own picture: it is stored on this computer, included in
+                    the backup, and its edges melt into a blurred fill so the whole screen stays
+                    covered.</span
+                  >
+                </div>
+              </section>
+
+              <section class="set-card">
+                <h2 class="set-title" data-i18n="settings.sec_model">Model</h2>
+                <label
+                  ><span data-i18n="settings.provider">Model connection</span>
+                  <select id="cfg-provider"></select>
+                </label>
+                <label
+                  ><span data-i18n="settings.url">Server address (OpenAI-compatible API)</span>
+                  <input id="cfg-url" type="text" placeholder="http://localhost:1234/v1" />
+                </label>
+                <div class="field">
+                  <label for="cfg-apikey"
+                    ><span data-i18n="settings.apikey">API key</span>
+                    <span class="note" data-i18n="settings.apikey_note"
+                      >(needed by external services; not required for local servers)</span
+                    ></label
+                  >
+                  <input id="cfg-apikey" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button
+                    id="btn-clearkey"
+                    class="ghost"
+                    type="button"
+                    data-i18n="settings.apikey_clear"
+                    hidden
+                  >
+                    Clear key
+                  </button>
+                </div>
+                <div class="scan-block">
+                  <button id="btn-scan" class="ghost" type="button">
+                    <span class="ico"><span data-icon="search"></span></span
+                    ><span data-i18n="settings.scan">Find local servers</span>
+                  </button>
+                  <div class="note" data-i18n="settings.scan_note">
+                    Checks well-known AI-server ports and the addresses you connected to before —
+                    only on your own machine (127.0.0.1), with a read-only request. The external
+                    network is never scanned.
+                  </div>
+                  <div id="scan-results"></div>
+                </div>
+                <div class="field">
+                  <label for="cfg-model" data-i18n="settings.model">Model</label>
+                  <div class="model-row">
+                    <select id="cfg-model">
+                      <option value="" data-i18n="settings.models_load">— load the list —</option>
+                    </select>
+                    <button
+                      type="button"
+                      id="btn-model-refresh"
+                      class="icon-btn"
+                      data-i18n-title="settings.model_refresh"
+                      data-i18n-aria="settings.model_refresh"
+                      title=""
+                    >
+                      ⟳
+                    </button>
+                  </div>
+                  <span
+                    class="note hidden"
+                    id="model-offlist-note"
+                    data-i18n="settings.model_offlist"
+                    >The saved model is not in the server's current list — the server may have
+                    replaced or removed it. Generation may fail until you pick a model from the
+                    list.</span
+                  >
+                </div>
+
+                <div class="conn-actions">
+                  <button type="button" id="btn-connect" class="ghost">
+                    <span class="ico"><span data-icon="plug"></span></span
+                    ><span data-i18n="settings.connect">Connect</span>
+                  </button>
+                  <button type="button" id="btn-eject" class="ghost danger">
+                    <span class="ico">⏏</span><span data-i18n="settings.eject">Eject</span>
+                  </button>
+                </div>
+
+                <!-- Reasoning control — shown only when the selected model is a
+               known reasoning family (server/reasoning.py): either an effort
+               level (effort models) or a thinking on/off switch (hybrid
+               template models). Hidden entirely for unknown models. -->
+                <div id="cfg-reasoning" class="hidden">
+                  <div id="cfg-effort-wrap" class="hidden">
+                    <label
+                      ><span data-i18n="settings.reasoning_effort">Reasoning effort</span>
+                      <select id="cfg-effort"></select>
+                      <span class="note" data-i18n="settings.reasoning_note"
+                        >How much the model thinks before answering. Higher — deeper reasoning,
+                        slower replies. “Off” leaves the server default.</span
+                      >
+                    </label>
+                  </div>
+                  <div id="cfg-thinking-wrap" class="hidden">
+                    <label
+                      ><span data-i18n="settings.thinking">Thinking mode</span>
+                      <select id="cfg-thinking">
+                        <option value="" data-i18n="settings.thinking_default">
+                          Server default
+                        </option>
+                        <option value="1" data-i18n="settings.thinking_on">On</option>
+                        <option value="0" data-i18n="settings.thinking_off">Off</option>
+                      </select>
+                      <span class="note" data-i18n="settings.thinking_note"
+                        >Let the model reason before the answer. “On” — it always thinks; “Off” — it
+                        never thinks (faster); “Server default” — no parameter is sent and the model
+                        server decides.</span
+                      >
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <details class="adv" id="adv-settings">
+                <summary data-i18n="settings.adv_summary">
+                  Advanced settings — context, model, speech and program
+                </summary>
+                <p class="note adv-intro" data-i18n="settings.adv_intro">
+                  Reliable values tuned for literary prose are already set here. You usually do not
+                  need to change them — but if you know what you are doing, everything is at hand.
+                </p>
+
+                <h3 class="adv-group" data-i18n="settings.group_context">
+                  Context — what the model “sees” on every turn
+                </h3>
+                <div class="field">
+                  <div class="field-head">
+                    <label for="cfg-hist" data-i18n="settings.history_depth">Memory depth</label>
+                    <output id="cfg-hist-out"></output>
+                  </div>
+                  <input id="cfg-hist" type="range" min="4" max="100" step="2" />
+                  <span class="note" data-i18n="settings.history_depth_note"
+                    >How many recent messages are sent to the model. Earlier ones stay in the chat
+                    and are compressed into a recap.</span
+                  >
+                </div>
+                <label
+                  ><span data-i18n="settings.story_chars">Story chronicle (characters)</span>
+                  <input id="cfg-story" type="number" min="0" max="100000" step="500" />
+                  <span class="note" data-i18n="settings.story_chars_note"
+                    >The size of the latest lorebook chapters that are always mixed into the
+                    context. 4000 characters is roughly the last 2–3 chapters.</span
+                  >
+                </label>
+
+                <h3 class="adv-group" data-i18n="settings.group_generation">Model generation</h3>
+                <div class="field">
+                  <div class="field-head">
+                    <label for="cfg-temp" data-i18n="settings.temperature">Temperature</label>
+                    <output id="cfg-temp-out"></output>
+                  </div>
+                  <input id="cfg-temp" type="range" min="0" max="2" step="0.05" />
+                  <span class="note" data-i18n="settings.temperature_note"
+                    >“Warmth” and surprise of the text. 0.9 — living literary prose; lower — more
+                    predictable.</span
+                  >
+                </div>
+                <div class="field">
+                  <div class="field-head">
+                    <label for="cfg-topp" data-i18n="settings.topp">Top-p</label>
+                    <output id="cfg-topp-out"></output>
+                  </div>
+                  <input id="cfg-topp" type="range" min="0.5" max="1" step="0.01" />
+                  <span class="note" data-i18n="settings.topp_note"
+                    >How wide a set of words the model allows itself. 0.95 — room for creativity
+                    without nonsense.</span
+                  >
+                </div>
+                <div class="field">
+                  <div class="field-head">
+                    <label for="cfg-freq" data-i18n="settings.freq"
+                      >Repetition penalty (frequency penalty)</label
+                    >
+                    <output id="cfg-freq-out"></output>
+                  </div>
+                  <input id="cfg-freq" type="range" min="0" max="1" step="0.05" />
+                  <span class="note" data-i18n="settings.freq_note"
+                    >Dampens repeated words and turns of phrase in a long story. 0.2 — noticeable,
+                    but it does not break the style.</span
+                  >
+                </div>
+                <label
+                  ><span data-i18n="settings.maxtok">max_tokens (reply length)</span>
+                  <input id="cfg-maxtok" type="number" min="64" max="32768" />
+                  <span class="note" data-i18n="settings.maxtok_note"
+                    >How many tokens one model reply may take.</span
+                  >
+                </label>
+                <label class="row"
+                  ><input id="cfg-stream" type="checkbox" />
+                  <span data-i18n="settings.stream">Stream tokens live</span>
+                  <span class="note" data-i18n="settings.stream_note"
+                    >The reply appears word by word as the model produces it. Servers without
+                    streaming support fall back automatically.</span
+                  >
+                </label>
+
+                <div id="cfg-speech-group" class="hidden">
+                  <h3 class="adv-group" data-i18n="settings.group_speech">Speech</h3>
+                  <label
+                    ><span data-i18n="settings.tts_voice">Read-aloud voice</span>
+                    <select id="cfg-tts-voice"></select>
+                    <span class="note" data-i18n="settings.tts_voice_note"
+                      >The list contains voices of your browser and operating system. Automatic
+                      follows the story language; an unavailable saved voice quietly falls back to
+                      automatic.</span
+                    >
+                  </label>
+                </div>
+
+                <h3 class="adv-group" data-i18n="settings.group_program">Program</h3>
+                <label
+                  ><span data-i18n="settings.sys_prompt">System prompt</span>
+                  <textarea id="cfg-sys" rows="4" spellcheck="true"></textarea>
+                  <span class="note" data-i18n="settings.sys_prompt_note"
+                    >The narrator's role. Style rules and turn hints are appended by the app
+                    separately.</span
+                  >
+                </label>
+                <label class="row"
+                  ><input id="cfg-mock" type="checkbox" />
+                  <span data-i18n="settings.mock"
+                    >Mock mode (replies without a model, for tests)</span
+                  ></label
+                >
+                <label class="row"
+                  ><input id="cfg-scene-director" type="checkbox" />
+                  <span data-i18n="settings.scene_director">Scene director (roleplay)</span>
+                  <span class="note" data-i18n="settings.scene_director_note"
+                    >The game master picks the relevant present characters for each reply instead of
+                    a fixed active cast; replies follow scene rules and a short turn budget.</span
+                  >
+                </label>
+                <label
+                  ><span data-i18n="settings.director_freq">Scene descriptions (roleplay)</span>
+                  <select id="cfg-director-freq">
+                    <option value="off" data-i18n="settings.director_off">Off</option>
+                    <option value="rare" data-i18n="settings.director_rare">Rare</option>
+                    <option value="sometimes" data-i18n="settings.director_sometimes">
+                      Sometimes
+                    </option>
+                    <option value="often" data-i18n="settings.director_often">Often</option>
+                  </select>
+                  <span class="note" data-i18n="settings.director_freq_note"
+                    >Short director beats — setting, atmosphere, background events — appear randomly
+                    between character replies, with a pause after each one. The director never
+                    speaks or acts for your hero.</span
+                  >
+                </label>
+              </details>
+
+              <section class="set-card">
+                <h2 class="set-title" data-i18n="settings.sec_data">Network &amp; data</h2>
+                <!-- LAN access — opt-in. Toggling saves and rebinds the server on
+               the spot (no Save press needed), so this block lives outside
+               the save flow. The QR appears only while LAN is on. -->
+                <div class="lan-block">
+                  <span class="lan-title" data-i18n="settings.lan">Local network</span>
+                  <label class="row"
+                    ><input id="cfg-lan" type="checkbox" />
+                    <span data-i18n="settings.lan_toggle"
+                      >Access from the local network</span
+                    ></label
+                  >
+                  <div class="note" data-i18n="settings.lan_note">
+                    When on, Lorewick is also available on phones, tablets and other computers in
+                    the same network. Scan the QR code with your device camera — the app opens with
+                    access already granted. The internet cannot reach the app, and every network
+                    request carries a secret token.
+                  </div>
+                  <div class="note" data-i18n="settings.lan_https_note">
+                    HTTPS (and installing as an app / PWA) needs a reverse proxy such as Caddy. Set
+                    LOREWICK_PUBLIC_URL=https://… before starting the server and the QR code will
+                    use that address — see README.
+                  </div>
+                  <div id="lan-qr-box" class="lan-qr hidden">
+                    <img id="lan-qr-img" src="/favicon.svg" alt="QR code" />
+                    <div class="lan-qr-side">
+                      <code id="lan-qr-url" class="lan-url"></code>
+                      <button id="btn-lan-regen" class="ghost" type="button">
+                        <span class="ico"><span data-icon="undo"></span></span
+                        ><span data-i18n="settings.lan_regen">Regenerate the code</span>
+                      </button>
+                      <div class="note" data-i18n="settings.lan_regen_note">
+                        The old QR code and link stop working.
+                      </div>
+                      <div id="lan-qr-status" class="note"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="set-sep"></div>
+
+                <!-- Full-data backup — like LAN, outside the save flow: both
+               buttons talk to their own API routes and need no form state. -->
+                <div class="lan-block">
+                  <span class="lan-title" data-i18n="settings.backup">Backup</span>
+                  <div class="note" data-i18n="settings.backup_note">
+                    All chats and lorebooks in one file — keep a copy before reinstalling or moving
+                    to another computer. Import adds the archived chats as new stories; existing
+                    data is never overwritten.
+                  </div>
+                  <div id="backup-auto-note" class="note"></div>
+                  <div class="backup-actions">
+                    <button id="btn-backup-export" class="ghost" type="button">
+                      <span class="ico"><span data-icon="upload"></span></span
+                      ><span data-i18n="settings.backup_export">Export backup</span>
+                    </button>
+                    <button id="btn-backup-import" class="ghost" type="button">
+                      <span class="ico"><span data-icon="download"></span></span
+                      ><span data-i18n="settings.backup_import">Import backup</span>
+                    </button>
+                    <input id="backup-file" type="file" accept=".zip,.cmbk" class="hidden" />
+                  </div>
+                </div>
+              </section>
+
+              <section class="set-card">
+                <h2 class="set-title" data-i18n="settings.sec_security">Security</h2>
+                <div class="lock-block">
+                  <span class="block-title" data-i18n="settings.lock_label"
+                    >Interface password</span
+                  >
+                  <div class="lock-row">
+                    <input
+                      id="cfg-lock-pass"
+                      type="password"
+                      data-i18n-ph="settings.lock_ph"
+                      placeholder="New password"
+                      autocomplete="off"
+                    />
+                    <button id="btn-lock-set" class="ghost" type="button">
+                      <span data-i18n="settings.lock_set">Set password</span>
+                    </button>
+                    <button id="btn-lock-clear" class="ghost danger" type="button">
+                      <span data-i18n="settings.lock_clear">Remove password</span>
+                    </button>
+                  </div>
+                  <span class="note" data-i18n="settings.lock_note"
+                    >With a password set, the interface asks for it after every server start, and
+                    the lock button in the sidebar closes the app until the password is typed again.
+                    The password is stored on this computer as a PBKDF2 hash; the stories themselves
+                    are not encrypted — for sensitive data use disk encryption and the encrypted
+                    backup.</span
+                  >
+                </div>
+              </section>
+
+              <section class="set-card" id="about-card">
+                <h2 class="set-title" data-i18n="settings.sec_about">About</h2>
+                <p class="note about-desc" data-i18n="settings.about_desc">
+                  Local chat with a lorebook memory for long stories and roleplay. Everything works
+                  on your computer.
+                </p>
+                <dl class="about-list">
+                  <div class="about-row">
+                    <dt data-i18n="settings.about_version_label">Version</dt>
+                    <dd id="about-version">—</dd>
+                  </div>
+                  <div class="about-row">
+                    <dt data-i18n="settings.about_author_label">Author</dt>
+                    <dd>Aleksandr</dd>
+                  </div>
+                  <div class="about-row">
+                    <dt data-i18n="settings.about_github_label">GitHub</dt>
+                    <dd>
+                      <a href="https://github.com/mig-08" target="_blank" rel="noopener noreferrer"
+                        >github.com/mig-08</a
+                      >
+                    </dd>
+                  </div>
+                  <div class="about-row">
+                    <dt data-i18n="settings.about_license_label">License</dt>
+                    <dd>MIT · © 2026 Aleksandr</dd>
+                  </div>
+                  <div class="about-row">
+                    <dt data-i18n="settings.about_built_label">Built with</dt>
+                    <dd data-i18n="settings.about_built">
+                      Python 3.12 stdlib + vanilla JavaScript, zero dependencies
+                    </dd>
+                  </div>
+                </dl>
+                <p class="note" data-i18n="settings.about_local">
+                  Stories, lorebooks, character cards and settings are stored in the data folder on
+                  this computer. Nothing leaves it except requests to the model server you
+                  configure.
+                </p>
+              </section>
+
+              <div class="reset-row">
+                <button type="button" id="btn-cfg-reset" class="ghost danger">
+                  <span class="ico"><span data-icon="undo"></span></span
+                  ><span data-i18n="settings.reset">Reset to defaults</span>
+                </button>
+                <span class="note" data-i18n="settings.reset_note"
+                  >Connection, model, sampling and interface settings return to their initial
+                  values. Stories, lorebooks and characters are never touched.</span
+                >
+              </div>
+
+              <!-- no Save button: every field persists on change (autoSave);
+               the note doubles as its quiet confirmation -->
+              <div id="cfg-note" class="note"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Interface lock: a neutral password screen. Deliberately anonymous — no
+     brand, no palette colors, no words: a glance at the window must not
+     reveal which app it guards. main.js shows it while the server is
+     locked; the tab title and favicon go neutral too. -->
+    <div id="lockscreen" class="hidden" role="dialog" aria-modal="true" aria-label="Password">
+      <div class="lock-box">
+        <svg
+          width="34"
+          height="34"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#9a9aa2"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+          <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+          <circle cx="12" cy="15.5" r="1.4" fill="#9a9aa2" stroke="none" />
+        </svg>
+        <input
+          id="lock-pass"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Password"
+          placeholder="••••••••"
+        />
+        <button type="button" id="lock-go" aria-label="Unlock">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- live region: toasts must reach screen readers in every view, not only chat -->
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

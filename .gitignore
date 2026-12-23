@@ -1,0 +1,26 @@
+# runtime data (stories, config, journal) — never commit or ship
+data/
+
+# Python bytecode and tool caches
+__pycache__/
+*.pyc
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# coverage artifacts
+.coverage
+.coverage.*
+coverage.xml
+coverage_html/
+htmlcov/
+
+# editor / OS noise
+.DS_Store
+*.swp
+
+# release archives (build artifacts, not sources)
+releases/
+
+# dev-only npm tooling (never runtime, never shipped)
+node_modules/

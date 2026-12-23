@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7d98f"/>
+      <stop offset="0.55" stop-color="#e4b052"/>
+      <stop offset="1" stop-color="#cc8d30"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4eddc"/>
+      <stop offset="1" stop-color="#d7ccb2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#141319"/>
+  <path d="M32.25 11.5 C 35.5 18.25, 40.5 24, 39.75 30.5 C 39.25 35.75, 36 39, 32 39 C 28 39, 24.75 35.75, 24.25 30.5 C 23.5 24, 29 18.25, 32.25 11.5 Z" fill="url(#flame)"/>
+  <path d="M32 27.5 C 33.6 31, 35 33.5, 34.75 36.2 C 34.5 38.8, 33.25 40.1, 32 40.1 C 30.75 40.1, 29.5 38.8, 29.25 36.2 C 29 33.5, 30.4 31, 32 27.5 Z" fill="#fff3d4" opacity="0.95"/>
+  <path d="M32 38.5 L32 41.75" stroke="#e4b052" stroke-width="1.15" stroke-linecap="round"/>
+  <path d="M26.75 43.5 Q26.75 41.75 28.5 41.75 H35.5 Q37.25 41.75 37.25 43.5 V56.5 L32 51.75 L26.75 56.5 Z" fill="url(#paper)"/>
+</svg>

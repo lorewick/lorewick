@@ -1,0 +1,87 @@
+# CI for Lorewick. Mirrors scripts/ci.sh; dev tools (ruff/mypy/coverage,
+# npm linters) are CI-only — the app itself stays zero-dependency.
+
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      # The project targets Python 3.12+.
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install Python dev tools (CI-only, never runtime deps)
+        run: python -m pip install ruff mypy coverage
+      - name: Run Python test suite under coverage
+        run: coverage run tests/run_tests.py
+      - name: Coverage report (enforces pyproject.toml floor)
+        run: coverage report
+      - name: Ruff check
+        run: ruff check server tests scripts run.py
+      - name: Ruff format check
+        run: ruff format --check server tests scripts run.py
+      # Baseline ratchet (audit INF-3): mypy stays informational, but the
+      # error count must not grow — the gate blocks on drift in either
+      # direction of the contract (see scripts/mypy_baseline.txt).
+      - name: mypy baseline gate
+        run: python3 scripts/mypy_gate.py
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install web dev tools (CI-only)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: JS unit tests
+        run: node --test web/js/tests/
+      - name: JS syntax check
+        run: |
+          for f in web/js/*.js web/js/views/*.js scripts/ui_audit.mjs; do
+            node --input-type=module --check < "$f" || exit 1
+          done
+      - name: Web linters (ESLint / Stylelint / html-validate)
+        run: npm run lint
+      - name: Prettier format check
+        run: npm run format:check
+
+  # Browser UI audit (Playwright + axe) — part of the design/accessibility
+  # contract (ARCHITECTURE.md), so it runs in CI, not only locally (INF-4).
+  ui-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install web dev tools (CI-only)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      # ubuntu-latest runners ship Google Chrome; fail loudly if absent so
+      # the audit can never silently skip itself into a green job.
+      - name: Require a Chrome/Chromium binary
+        run: |
+          command -v google-chrome || command -v google-chrome-stable \
+            || command -v chromium || command -v chromium-browser \
+            || { echo "no Chrome/Chromium on the runner"; exit 1; }
+      - name: UI audit (all tabs, themes, 320px, console, axe)
+        run: node scripts/ui_audit.mjs

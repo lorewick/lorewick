@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1a23"/>
+      <stop offset="1" stop-color="#101014"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.42">
+      <stop offset="0" stop-color="#e9a93f" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#e9a93f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7d98f"/>
+      <stop offset="0.55" stop-color="#e4b052"/>
+      <stop offset="1" stop-color="#cc8d30"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4eddc"/>
+      <stop offset="1" stop-color="#d7ccb2"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="228" r="190" fill="url(#glow)"/>
+  <!-- flame -->
+  <path d="M258 92 C 284 146, 324 190, 318 244 C 314 286, 288 312, 256 312 C 224 312, 198 286, 194 244 C 188 190, 232 146, 258 92 Z" fill="url(#flame)"/>
+  <path d="M258 202 C 271 230, 282 250, 280 272 C 278 292, 268 303, 256 303 C 244 303, 234 292, 232 272 C 230 250, 243 230, 258 202 Z" fill="#fff3d4" opacity="0.95"/>
+  <!-- wick -->
+  <path d="M256 306 L256 334" stroke="#e4b052" stroke-width="9" stroke-linecap="round"/>
+  <!-- bookmark ribbon -->
+  <path d="M206 348 Q206 334 220 334 H292 Q306 334 306 348 V452 L256 414 L206 452 Z" fill="url(#paper)"/>
+  <!-- spark -->
+  <circle cx="356" cy="140" r="6" fill="#e8c377" opacity="0.85"/>
+</svg>

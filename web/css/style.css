@@ -637,17 +637,27 @@ body.side-collapsed .sidebar {
   justify-content: center;
   line-height: 1;
 }
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 .icon {
-  width: 1.15em;
-  height: 1.15em;
+  width: 1.2em;
+  height: 1.2em;
   display: inline-block;
-  vertical-align: -0.2em;
+  vertical-align: -0.22em;
   fill: none;
   stroke: currentcolor;
-  stroke-width: 1.8;
+  stroke-width: 1.65px;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex: none;
+  transition:
+    transform 0.16s ease,
+    color 0.16s ease;
 }
 .icon-btn .icon {
   width: 16px;
@@ -658,9 +668,25 @@ body.side-collapsed .sidebar {
   display: block;
 }
 .nav-ico .icon {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   vertical-align: 0;
+  stroke-width: 1.75px;
+}
+.nav-btn.active .nav-ico .icon {
+  stroke-width: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-btn:hover .icon,
+  button.ghost:hover .icon {
+    transform: translateY(-1px);
+  }
+  .icon-btn:hover .icon {
+    transform: scale(1.08);
+  }
+  .icon-btn:active .icon {
+    transform: scale(0.94);
+  }
 }
 .ico .icon {
   width: 1.1em;
@@ -671,7 +697,7 @@ body.side-collapsed .sidebar {
   width: 1em;
   height: 1em;
   vertical-align: 0;
-  stroke-width: 1.5;
+  stroke-width: 2px;
 }
 .profile-trigger-ico .icon {
   width: 18px;
@@ -1469,6 +1495,12 @@ button.primary:disabled {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 2px;
   cursor: help;
+}
+.msg-tools button .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: 0;
+  stroke-width: 1.6px;
 }
 .msg-tools button {
   background: linear-gradient(180deg, var(--btn-hi), var(--btn-lo));

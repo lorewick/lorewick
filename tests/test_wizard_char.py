@@ -72,6 +72,17 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class WizardPromptTests(unittest.TestCase):
+    def test_wizard_system_prompts_have_no_named_character_examples(self):
+        for lang in ("ru", "en"):
+            for mode in ("story", "roleplay"):
+                prompt = wizard._wizard_system(lang, mode)
+                self.assertNotIn("Анна", prompt)
+                self.assertNotIn("Anna", prompt)
+                if lang == "ru" and mode == "roleplay":
+                    self.assertIn("<", prompt)
+
+
 class WizardMsgOpsTests(unittest.TestCase):
     """Message tools: edit-and-resend, regenerate, delete (dialogue thread)."""
 

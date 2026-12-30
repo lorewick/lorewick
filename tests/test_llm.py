@@ -509,6 +509,38 @@ class ExtractHardeningTests(unittest.TestCase):
         self.assertNotIn("presence_penalty", payload)
         self.assertEqual(payload["messages"][0]["role"], "system")
 
+    def test_extract_prompt_uses_schema_placeholders_not_sample_characters(self):
+        # Regression: the old prompt showed an "example answer" with a named
+        # character and biography. Weak models copied it into the lorebook
+        # even when the user never mentioned that character.
+        for lang, schema, warning in (
+            ("ru", "<заголовок>", "не создавай"),
+            ("en", "<heading>", "do NOT invent"),
+        ):
+            srv = MockModelServer(completion="[]").start()
+            self.addCleanup(srv.stop)
+            llm.extract_entries(
+                "пользователь описал только город и районы"
+                if lang == "ru"
+                else "the user described only the city and its districts",
+                self._cfg(srv, lang=lang),
+            )
+            payload, _ = srv.last_post()
+            prompt = payload["messages"][-1]["content"]
+            self.assertIn(schema, prompt)
+            self.assertIn(warning, prompt)
+            for leaked in (
+                "Вика",
+                "Vika",
+                "19-летняя",
+                "19-year-old",
+                "смекалистая",
+                "loves to dominate",
+                "Пример ответа",
+                "Example answer",
+            ):
+                self.assertNotIn(leaked, prompt)
+
     def test_known_titles_appear_in_the_prompt(self):
         srv = MockModelServer(completion='[{"title": "Vika", "content": "c"}]').start()
         self.addCleanup(srv.stop)

@@ -1140,20 +1140,20 @@ def extract_entries(source_text, cfg=None, max_entries=8, known="", existing=Non
             "сюжет. Извлеки ВСЕ новые факты, которые пользователь сообщил ИЛИ "
             'подтвердил слова ассистента ("да, верно" — это подтверждение последнего '
             "предложения ассистента).\n"
-            "Ответ — строго JSON-массив записей вида:\n"
-            '[{"title": "...", "keys": ["ключевые слова", ...], "content": "..."}]\n'
-            "Пример ответа:\n"
-            '[{"title": "Вика", "keys": ["вика", "героиня"], "content": "19-летняя '
-            'девушка: дерзкая, смекалистая, любит доминировать."}]\n'
-            + known_line
-            + existing_line
-            + "Правила:\n"
+            "Ответ — строго JSON-массив объектов с полями title, keys, content:\n"
+            '[{"title": "<заголовок>", "keys": ["<ключ>", "<синоним>"], '
+            '"content": "<факт из диалога>"}]\n'
+            "Это только схема формата, а не пример содержания: не переноси слова "
+            "из угловых скобок в ответ.\n" + known_line + existing_line + "Правила:\n"
             f"- не больше {max_entries} записей, каждая — один аспект (персонаж, место, "
             "предмет, правило мира, событие);\n"
             "- title — короткий заголовок; keys — 2-5 триггерных слов в нижнем регистре;\n"
             "- content — сжатое, но точное описание факта (2-5 предложений), дополненное "
             "логичными деталями мира, если они явно следуют из сказанного;\n"
-            "- НЕ придумывай факты, которых нет в тексте; не дублируй общий смысл в разных записях;\n"
+            "- НЕ придумывай факты, персонажей, места, предметы или события, которых "
+            "нет в диалоге; если пользователь ещё не назвал персонажа — не создавай "
+            "запись о персонаже; схема ответа выше — не источник фактов;\n"
+            "- не дублируй общий смысл в разных записях;\n"
             "- НЕ создавай дубль: если факт относится к уже существующей записи или карточке персонажа, верни её точный title из списка и обновлённый content;\n"
             "- если пользователь явно описывает НОВОГО персонажа с тем же именем, что уже существует, не перезаписывай существующую запись и не создавай дубль с тем же title — пропусти этот факт, чтобы ассистент попросил пользователя выбрать другое имя;\n"
             "- если новых фактов действительно нет — верни [].\n"
@@ -1193,11 +1193,11 @@ def extract_entries(source_text, cfg=None, max_entries=8, known="", existing=Non
             "assistant) about the user's fictional world: setting, characters, places, "
             "rules, plot. Extract ALL new facts the user stated OR confirmed with the "
             "assistant's words (\"yes, right\" confirms the assistant's last proposal).\n"
-            "Answer with a strict JSON array of entries shaped like:\n"
-            '[{"title": "...", "keys": ["keywords", ...], "content": "..."}]\n'
-            "Example answer:\n"
-            '[{"title": "Vika", "keys": ["vika", "heroine"], "content": "A 19-year-old '
-            'woman: bold, quick-witted, loves to dominate."}]\n'
+            "Answer with a strict JSON array of objects with fields title, keys, content:\n"
+            '[{"title": "<heading>", "keys": ["<keyword>", "<synonym>"], '
+            '"content": "<fact from the dialogue>"}]\n'
+            "This is only the response schema, not an example of content: do not copy "
+            "the bracketed placeholders into the answer.\n"
             + known_line
             + existing_line
             + "Rules:\n"
@@ -1206,8 +1206,10 @@ def extract_entries(source_text, cfg=None, max_entries=8, known="", existing=Non
             "- title — a short heading; keys — 2-5 trigger words in lowercase;\n"
             "- content — a compressed but accurate description of the fact (2-5 sentences), "
             "supplemented with logical world details only if they clearly follow from it;\n"
-            "- do NOT invent facts absent from the text; do not duplicate the same meaning "
-            "across entries;\n"
+            "- do NOT invent facts, characters, places, items or events absent from the "
+            "dialogue; if the user has not named a character yet, do not create a "
+            "character entry; the response schema above is not a source of facts;\n"
+            "- do not duplicate the same meaning across entries;\n"
             "- NEVER create a duplicate: if a fact belongs to an existing entry or character "
             "card, return its exact title from the list with the revised content;\n"
             "- if the user clearly describes a NEW character whose name already exists, do "

@@ -334,9 +334,9 @@ const DICT = {
   "wizard.tab_chat": "Free chat",
   "wizard.tab_form": "Questionnaire",
   "wizard.chat_hint":
-    "Write about the world and its characters as it comes — in your own words, in pieces. The model will ask guiding questions and add or update facts in the lorebook itself — about the world and about the characters. You can also ask to turn a lorebook entry into a character card or to edit an existing character card, e.g. “Make Anna an NPC”, “Turn Anna into a full character” or “Turn the Anna entry into a card”.",
+    "Write about the world and its characters as it comes — in your own words, in pieces. The model will ask guiding questions and add or update facts in the lorebook itself — about the world and about the characters. You can also ask to turn a lorebook entry into a character card or to edit an existing character card, e.g. “Make this character an NPC”, “Turn them into a full character” or “Turn that entry into a card”.",
   "wizard.chat_hint_rp":
-    "Tell me about your hero, the world and the NPCs — in whatever order. The model will ask guiding questions and add or update facts in the lorebook itself — and can turn a lorebook entry into a character card or edit an existing card on request — e.g. “Make Anna an NPC” or “Turn Anna into a full character”.",
+    "Tell me about your hero, the world and the NPCs — in whatever order. The model will ask guiding questions and add or update facts in the lorebook itself — and can turn a lorebook entry into a character card or edit an existing card on request — e.g. “Make this character an NPC” or “Turn them into a full character”.",
   "wizard.chat_ph": "Tell me about the world… (Ctrl+↵ — queue)",
   "wizard.chat_ph_rp": "Describe your hero or the world… (Ctrl+↵ — queue)",
   "wizard.form_ph":
